@@ -1,24 +1,48 @@
-### Nestjs Boilerplate 2
+# NestJS Boilerplate
+
+A clean, bare, out-of-the-box NestJS + PostgreSQL + TypeORM starter template using `npm`.
 
 ## Features
-- Completely written in [Typescript](https://typescriptlang.org/)
-- [Nestjs](https://docs.nestjs.com/) Nodejs framework
-- [Postgres](https://www.postgresql.org/docs/) Powerful, open source object-relational database
-- [MongoDB](https://www.mongodb.com/docs/manual/) A document database designed for ease of application development and scaling.
-- [TypeORM](https://typeorm.io/) ORM
-- [Mongoose](https://mongoosejs.com/) MongoDB object modeling
+- **NestJS 10** with TypeScript
+- **PostgreSQL + TypeORM** (`autoLoadEntities`, `migrationsRun`, `tsx` CLI)
+- **Joi environment validation** (`src/libs/helpers/env.validator.ts`)
+- **Standardized API responses & errors** (`HttpResponse`, `ErrorHelper`, `TransformInterceptor`, `HttpExceptionFilter`)
+- **Pagination DTOs & BaseTable entity** (`uuid`, `timestamptz` audit/soft-delete columns)
+- **Guards & Decorators** (`JwtAuthGuard`, `RoleGuard`, `@Roles`, `@CurrentUser`, `@Match`, file upload decorators)
+- **Health Check** (`GET /api/v1/health` via `@nestjs/terminus`)
+- **Mailer Module** (`@nestjs-modules/mailer` + EJS templates + `POST /api/v1/mail/test` demo endpoint)
+- **Husky + lint-staged + ESLint + Prettier**
 
-#### RUN
-- clone repo
-- run `yarn install`
-- run mv .env.example .env
-- update the .env with local variables
-- run `yarn run prepare` to install git pre-hook
-- run `yarn run start:dev`
+## Getting Started
 
-#### Creating migration file
-- run `yarn run db:create <name of table/migration>`
-- new migration file will be created in the project root folder
-- move the migration file to the `src/migrations` folder
-- edit the file to satisfaction
-- run `yarn run db:migrate` to migrate the table into the db
+1. Clone the repository and install dependencies:
+   ```bash
+   npm install
+   ```
+2. Copy `.env.example` to `.env` and fill in your local values:
+   ```bash
+   cp .env.example .env
+   ```
+3. Run the application in development mode:
+   ```bash
+   npm run start:dev
+   ```
+
+## Database Migrations
+
+- **Create a blank migration:**
+  ```bash
+  npm run migration:create src/migrations/MigrationName
+  ```
+- **Generate a migration from entity changes:**
+  ```bash
+  npm run migration:generate src/migrations/MigrationName
+  ```
+- **Run pending migrations:**
+  ```bash
+  npm run migration:run
+  ```
+- **Revert the last migration:**
+  ```bash
+  npm run migration:revert
+  ```
