@@ -112,10 +112,7 @@
     "testEnvironment": "node"
   },
   "lint-staged": {
-    "*/**/*.ts": [
-      "npm run lint",
-      "npm run format"
-    ]
+    "src/**/*.ts": ["eslint --fix", "prettier --write"]
   },
   "engines": {
     "node": ">=18.0.0"
